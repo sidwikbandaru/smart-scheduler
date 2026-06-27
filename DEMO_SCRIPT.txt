@@ -1,0 +1,37 @@
+[0:00 — HOOK]
+We all know the hassle of back-and-forth emails, double-booked meetings, and calendar clutter. Today, I'm excited to show you SmartScheduler—your autonomous calendar concierge that secures, schedules, and drafts invitations entirely in the background.
+
+[0:20 — WHAT IT IS]
+SmartScheduler is a multi-agent assistant built on Google ADK 2.0. It belongs to the Concierge Agents track, designed to streamline calendar management while safeguarding security boundaries and keeping humans in the loop for key organizational decisions.
+
+[0:40 — SHOW THE BANNER]
+(show assets/cover_page_banner.png)
+At a glance, SmartScheduler connects direct natural language requests with database actions and drafts professional correspondence—minimizing scheduling overhead down to a single prompt.
+
+[1:00 — ARCHITECTURE]
+(show assets/architecture_diagram.png)
+Let's trace the flow under the hood. 
+Every user request starts at the Security Checkpoint node, which scrubs PII and checks for prompt injections. 
+If cleared, the request reaches our Orchestrator LLM Agent. 
+The Orchestrator utilizes the Conflict Resolver sub-agent to query existing calendar blocks via the Model Context Protocol (MCP) server. 
+It also coordinates with the Email Drafter agent to generate professional invitations. 
+For critical requests, the flow routes through the Human Approval Check node—pausing for confirmation before saving the final event via the MCP server.
+
+[2:00 — LIVE DEMO]
+(switch to playground at localhost:18081)
+Let's see this in action with our first test case. 
+I'll input: "Schedule a meeting with manager to review the product launch on June 30 from 10:00 AM to 11:00 AM."
+Notice how the Conflict Resolver checks our database, flags the overlap with the existing "Sync with Manager" event, and suggests alternative slots. 
+(pause)
+Next, let's try a successful slot: "Schedule a meeting with manager to discuss project roadmaps on June 30 from 11:30 AM to 12:30 PM."
+With no conflict, the Email Drafter immediately creates a neat invitation draft, and the status changes to scheduled.
+(pause)
+Finally, let's test our workplace boundaries: "Can you schedule a party with Alex at 3 PM today?"
+The Security Checkpoint instantly catches the word "party" as a restricted personal activity during work hours, blocks execution, and emits a structured audit log.
+
+[3:00 — SECURITY & MCP]
+Our security checkpoint uses strict regex matching to scrub sensitive phone and Social Security numbers, keeping PII out of the LLM. 
+Meanwhile, our stdio-based MCP server exposes secure tools for checking events, resolving contacts, and writing calendar bookings.
+
+[3:30 — IMPACT / CLOSE]
+By handling the administrative details securely and intelligently, SmartScheduler saves teams hours of coordination every week. Thank you, and I'd love to take any questions!
